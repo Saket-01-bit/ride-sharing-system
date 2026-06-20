@@ -96,17 +96,3 @@ com.rideshare
 10. View All Rides
 0. Exit
 ```
-
-## Notes on Scaling (for interview discussion)
-
-- Locations are simulated as integers on a 1D line (`Math.abs(a - b)`) to keep
-  the demo simple — in a real system this would be lat/long with a geospatial
-  index (e.g. Uber's H3, a quadtree, or Redis geo-sets) for fast nearest-driver
-  queries instead of an O(n) scan.
-- `RideService` currently holds in-memory state in a `LinkedHashMap`; this would
-  be swapped for a persistent store (Postgres for transactional ride/user data,
-  Redis for live driver location/availability) in production.
-- Surge detection here is a simple demand/supply ratio over in-flight requests;
-  a real system would compute this per geo-zone over a sliding time window.
-- The Strategy pattern for fares makes it trivial to add new pricing models
-  (e.g. `PromoFare`, `NightFare`) without touching `RideService`'s core logic.
